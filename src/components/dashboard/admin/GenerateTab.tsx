@@ -66,7 +66,7 @@ export default function GenerateTab() {
         </CardHeader>
         <CardContent className="flex justify-center">
             <div className="bg-white p-2 rounded-lg border-2 border-primary/10">
-                <QrCodeDisplay data="SAMPLE_QR_CODE_DATA" />
+                <QrCodeDisplay data="https://www.google.com" />
             </div>
         </CardContent>
       </Card>
