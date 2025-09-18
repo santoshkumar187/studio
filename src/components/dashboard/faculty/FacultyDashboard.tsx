@@ -7,7 +7,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { QrCode, CalendarDays, BookOpenCheck } from "lucide-react";
 import QrCodeModal from "@/components/shared/QrCodeModal";
-import { generateUniqueQrCode } from "@/ai/flows/generate-unique-qr-code";
 import { useToast } from "@/hooks/use-toast";
 
 export default function FacultyDashboard() {
@@ -29,27 +28,10 @@ export default function FacultyDashboard() {
     .filter(Boolean)
     .sort((a,b) => a!.period - b!.period);
 
-  const handleGenerateQr = async (classInfo: any) => {
-    const input = {
-      classSessionId: `${today}-${classInfo.period}-${classInfo.batch}`,
-      className: classInfo.subject,
-      teacherName: user.name,
-      timestamp: Date.now(),
-    };
-
-    try {
-      const result = await generateUniqueQrCode(input);
-      const info = `${classInfo.subject} | ${classInfo.batch} | Period ${classInfo.period}`;
-      setQrCodeData({ data: result.qrCodeData, info });
-      setQrModalOpen(true);
-    } catch (e) {
-      console.error(e);
-      toast({
-        variant: "destructive",
-        title: "QR Generation Failed",
-        description: "Could not generate a QR code. Please try again.",
-      });
-    }
+  const handleGenerateQr = (classInfo: any) => {
+    const info = `${classInfo.subject} | ${classInfo.batch} | Period ${classInfo.period}`;
+    setQrCodeData({ data: "https://www.google.com", info });
+    setQrModalOpen(true);
   };
 
   const stats = [
