@@ -3,6 +3,7 @@
 import { useAppContext } from "@/context/AppContext";
 import { Button } from "@/components/ui/button";
 import { LogOut } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function Header() {
   const { user, logout } = useAppContext();
@@ -34,6 +35,7 @@ export function Header() {
           <span className="text-sm font-medium hidden sm:inline">
             Welcome, {user.name}!
           </span>
+          <ThemeToggle />
           <Button onClick={logout} variant="destructive">
             <LogOut className="mr-2 h-4 w-4" />
             Logout
