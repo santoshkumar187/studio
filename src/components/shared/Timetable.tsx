@@ -43,8 +43,8 @@ export default function Timetable({ schedule, filterType, filterName }: Timetabl
                         const classroom = `CR: ${classInfo.classroom}`;
                         
                         return (
-                        <TableCell key={period} className="text-center p-2 border bg-primary/10">
-                            <div className="font-bold text-primary-foreground">{subject}</div>
+                        <TableCell key={period} className="text-center p-2 border bg-primary/10 dark:bg-primary/20">
+                            <div className="font-bold text-primary-foreground dark:text-white">{subject}</div>
                             <div className="text-xs text-muted-foreground">{detail}</div>
                             <div className="text-xs text-muted-foreground">{classroom}</div>
                         </TableCell>
