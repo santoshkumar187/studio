@@ -32,7 +32,7 @@ export default function FacultyDashboard() {
   const handleGenerateQr = (classInfo: any) => {
     const info = `${classInfo.subject} | ${classInfo.batch} | Period ${classInfo.period}`;
     // For prototype purposes, we use a static QR code URL
-    setQrCodeData({ data: "https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=https://www.google.com", info });
+    setQrCodeData({ data: "https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=https://qr-codes.io/J92T6s", info });
     setQrModalOpen(true);
   };
 

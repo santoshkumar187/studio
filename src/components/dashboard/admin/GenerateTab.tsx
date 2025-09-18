@@ -68,7 +68,7 @@ export default function GenerateTab() {
         <CardContent className="flex justify-center">
             <div className="bg-white p-2 rounded-lg border-2 border-primary/10">
                 <Image 
-                    src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=https://www.google.com"
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=https://qr-codes.io/J92T6s"
                     alt="Sample QR Code"
                     width={256}
                     height={256}
