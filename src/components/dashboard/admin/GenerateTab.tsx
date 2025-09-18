@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -7,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Settings, RefreshCw, QrCode } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { DEMO_SCHEDULE } from "@/lib/data";
-import QrCodeDisplay from "@/components/shared/QrCodeDisplay";
+import Image from 'next/image';
 
 export default function GenerateTab() {
   const [isLoading, setIsLoading] = useState(false);
@@ -66,7 +67,13 @@ export default function GenerateTab() {
         </CardHeader>
         <CardContent className="flex justify-center">
             <div className="bg-white p-2 rounded-lg border-2 border-primary/10">
-                <QrCodeDisplay data="https://www.google.com" />
+                <Image 
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=https://www.google.com"
+                    alt="Sample QR Code"
+                    width={256}
+                    height={256}
+                    className='h-48 w-48 md:h-64 md:w-64'
+                />
             </div>
         </CardContent>
       </Card>

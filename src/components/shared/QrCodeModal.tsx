@@ -1,13 +1,14 @@
+
 "use client";
 
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { QrCode } from "lucide-react";
-import QrCodeDisplay from "./QrCodeDisplay";
+import Image from "next/image";
 
 interface QrCodeModalProps {
   isOpen: boolean;
   onClose: () => void;
-  qrData: string;
+  qrData: string; // This will now be an image URL
   info: string;
 }
 
@@ -26,7 +27,12 @@ export default function QrCodeModal({ isOpen, onClose, qrData, info }: QrCodeMod
         </DialogHeader>
         <div className="flex flex-col items-center justify-center space-y-4 py-4">
           <div className="bg-white p-4 rounded-lg border-4 border-primary/20">
-            <QrCodeDisplay data={qrData} />
+            <Image
+                src={qrData}
+                alt="Attendance QR Code"
+                width={256}
+                height={256}
+            />
           </div>
           <div className="text-center">
             <p className="font-semibold">{info.split(' | ')[0]}</p>

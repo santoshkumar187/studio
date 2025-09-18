@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -30,7 +31,8 @@ export default function FacultyDashboard() {
 
   const handleGenerateQr = (classInfo: any) => {
     const info = `${classInfo.subject} | ${classInfo.batch} | Period ${classInfo.period}`;
-    setQrCodeData({ data: "https://www.google.com", info });
+    // For prototype purposes, we use a static QR code URL
+    setQrCodeData({ data: "https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=https://www.google.com", info });
     setQrModalOpen(true);
   };
 
