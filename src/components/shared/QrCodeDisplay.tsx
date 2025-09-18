@@ -42,10 +42,13 @@ const QRCodeDisplay: React.FC<QRCodeDisplayProps> = ({ data }) => {
       script.async = true;
       script.onload = generateQRCode;
       document.body.appendChild(script);
-    } else if (window.QRCode) {
-      generateQRCode();
     } else {
+      // If script is already there, check if QRCode is available. If not, wait for it to load.
+      if (window.QRCode) {
+        generateQRCode();
+      } else {
         script.addEventListener('load', generateQRCode);
+      }
     }
 
     return () => {
