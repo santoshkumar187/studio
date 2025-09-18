@@ -4,9 +4,10 @@ import { useState } from "react";
 import { useAppContext } from "@/context/AppContext";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Settings, RefreshCw } from "lucide-react";
+import { Settings, RefreshCw, QrCode } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { DEMO_SCHEDULE } from "@/lib/data";
+import QrCodeDisplay from "@/components/shared/QrCodeDisplay";
 
 export default function GenerateTab() {
   const [isLoading, setIsLoading] = useState(false);
@@ -29,7 +30,7 @@ export default function GenerateTab() {
   };
 
   return (
-    <div className="flex items-center justify-center py-12">
+    <div className="grid md:grid-cols-2 gap-8 py-12 items-start">
       <Card className="max-w-lg mx-auto text-center shadow-lg">
         <CardHeader>
           <div className="mx-auto bg-primary/10 p-3 rounded-full w-fit">
@@ -51,6 +52,22 @@ export default function GenerateTab() {
               "Generate Timetables"
             )}
           </Button>
+        </CardContent>
+      </Card>
+      <Card className="max-w-lg mx-auto text-center shadow-lg">
+        <CardHeader>
+          <div className="mx-auto bg-accent/10 p-3 rounded-full w-fit">
+            <QrCode className="h-8 w-8 text-accent" />
+          </div>
+          <CardTitle className="mt-4">Sample QR Code</CardTitle>
+          <CardDescription>
+            This is an example of a QR code that will be generated for attendance tracking.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex justify-center">
+            <div className="bg-white p-2 rounded-lg border-2 border-primary/10">
+                <QrCodeDisplay data="SAMPLE_QR_CODE_DATA" />
+            </div>
         </CardContent>
       </Card>
     </div>
