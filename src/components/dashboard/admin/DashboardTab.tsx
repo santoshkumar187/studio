@@ -1,5 +1,6 @@
 "use client";
 
+import React from "react";
 import { useAppContext } from "@/context/AppContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Presentation, Book, Users, GraduationCap } from "lucide-react";
